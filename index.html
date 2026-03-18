@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>you got a letter</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Caveat:wght@400..700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffc0cb 0%, #ffb3c6 50%, #ff9eb5 100%);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background-image: radial-gradient(circle at 20px 20px, #ffe2ec 3px, transparent 3px);
+      background-size: 40px 40px;
+    }
+
+    #letter-toggle {
+      display: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope {
+      width: 100%;
+      max-width: 360px;
+      min-height: 240px;
+      background: #ffb7c5;
+      border-radius: 30px 30px 20px 20px;
+      position: relative;
+      margin: 20px auto;
+      box-shadow: 0 20px 30px rgba(200, 80, 120, 0.3),
+                  0 0 0 6px #ffe2e9,
+                  0 0 0 10px #ffa7bb;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      background: #ff9eb2;
+      clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -5px 0 #ff7f9f;
+    }
+
+    .envelope::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 10%;
+      width: 80%;
+      height: 20px;
+      background: rgba(170, 70, 100, 0.25);
+      border-radius: 50%;
+      filter: blur(6px);
+      z-index: -1;
+    }
+
+    .open-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      padding: 30px 20px 20px;
+      text-align: center;
+      cursor: pointer;
+      color: white;
+      text-shadow: 2px 2px 0 #d94b76;
+      font-weight: 600;
+    }
+
+    .open-label span:first-child {
+      font-size: 2rem;
+      background: #ffd9e6;
+      color: #ac315c;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      box-shadow: 0 5px 0 #ff88a5;
+      margin-bottom: 1rem;
+      border: 2px solid white;
+    }
+
+    .open-label span:last-child {
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      filter: drop-shadow(0 4px 2px #ff88aa);
+    }
+
+    #letter-toggle:checked ~ .envelope {
+      opacity: 0.4;
+      pointer-events: none;
+      filter: blur(2px);
+      transition: 0.3s;
+    }
+
+    .letter-pop {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 90%;
+      max-width: 440px;
+      background: #fffafc;
+      border-radius: 30px;
+      padding: 2.2rem 1.8rem 1.8rem 1.8rem;
+      box-shadow: 0 30px 40px rgba(150, 50, 80, 0.4),
+                  0 0 0 10px #ffd4df,
+                  0 0 0 14px #ffa5bb;
+      z-index: 200;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+      opacity: 0;
+      pointer-events: none;
+      border: 2px solid white;
+      background-image: linear-gradient(to bottom, rgba(255, 225, 235, 0.2) 1px, transparent 1px);
+      background-size: 100% 24px;
+    }
+
+    #letter-toggle:checked ~ .letter-pop {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-content {
+      font-family: 'Caveat', cursive;
+      color: #3e2c2c;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .message-placeholder {
+      font-size: 1.8rem;
+      background: #fff0f5;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      border: 1px solid #ffc0d0;
+      box-shadow: inset 0 1px 4px #ffe2ec;
+      margin-bottom: 1.5rem;
+    }
+
+    .message-placeholder p {
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    .close-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .gif-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: none;
+    }
+
+   .gif-placeholder2 {
+      width: 120px;
+      height: 120px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: none;
+    }
+
+    .gif-placeholder2 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gif-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .close-letter {
+      font-family: 'Quicksand', sans-serif;
+      background: #ffb7c9;
+      color: #831d44;
+      font-size: 1.4rem;
+      font-weight: 600;
+      padding: 0.5rem 2rem;
+      border-radius: 40px;
+      border: 2px solid white;
+      box-shadow: 0 4px 0 #ff7f9f;
+      cursor: pointer;
+      transition: 0.1s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      min-width: 100px;
+    }
+
+    .close-letter:active {
+      transform: translateY(4px);
+      box-shadow: none;
+    }
+
+    .tap-hint {
+      color: white;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      text-shadow: 1px 1px 0 #b34a6b;
+    }
+
+    @media (max-width: 450px) {
+      .envelope { max-width: 300px; min-height: 200px; }
+      .open-label { min-height: 200px; }
+      .open-label span:first-child { font-size: 1.6rem; }
+      .open-label span:last-child { font-size: 1.4rem; }
+      .letter-pop { padding: 1.5rem; }
+      .message-placeholder p { font-size: 1.5rem; }
+      .gif-placeholder { width: 40px; height: 40px; }
+      .close-letter { font-size: 1.2rem; padding: 0.4rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <input type="checkbox" id="letter-toggle">
+
+    <div class="envelope">
+      <label for="letter-toggle" class="open-label">
+        <span>you got a letter</span>
+        <span>open</span>
+      </label>
+    </div>
+
+    <div class="tap-hint">(tap the envelope)</div>
+
+    <div class="letter-pop">
+      <div class="letter-content">
+        <div class="message-placeholder">
+          <p>Dear Lady,</p>
+          <p>Good luck on your exams tomorrow!<br>I know you'll do well, ikaw pa. God bless you, Lady. &lt;3 </p>
+          <p>sincerely yours,<br>your admirer (ed:&gt;)</p>
+        </div>
+
+        <div class="close-section">
+          <div class="gif-placeholder2">
+            <img src="happy.gif" alt="happy cat">
+          </div>
+
+          <label for="letter-toggle" class="close-letter">close</label>
+
+          <div class="gif-placeholder">
+            <img src="67.gif" alt="67">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
